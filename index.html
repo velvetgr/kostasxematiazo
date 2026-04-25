@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, shrink-to-fit=no">
+    <title>Kostas | Το απόλυτο ξεμάτιασμα</title>
+    <!-- Font Awesome 6 για εικονίδια -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: #fffbf7;
+            color: #2e2e2e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.25;
+            word-break: break-word;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 8vw, 2.8rem);
+            color: #1e1e2f;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 7vw, 2.2rem);
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 70%;
+            height: 4px;
+            background: #f6c243;
+            border-radius: 2px;
+        }
+
+        .btn {
+            background: #f6c243;
+            color: #1e1e2f;
+            font-weight: 700;
+            padding: 0.9rem 1.8rem;
+            border: none;
+            border-radius: 3rem;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(246, 194, 67, 0.4);
+            letter-spacing: 0.3px;
+            margin: 1rem 0;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .btn i {
+            margin-right: 0.4rem;
+        }
+
+        .btn:active {
+            background: #e5a823;
+            transform: scale(0.97);
+            box-shadow: 0 5px 15px rgba(246, 194, 67, 0.5);
+        }
+
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at 20% 30%, #fff3e0, #fffbf7);
+            border-radius: 0 0 2rem 2rem;
+            padding: 2rem 1rem 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+        }
+
+        .hero-image {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #f6c243;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+            margin-bottom: 1.5rem;
+            background: white;
+            max-width: 100%;
+            height: auto;
+            aspect-ratio: 1/1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #4a4a4a;
+            max-width: 600px;
+            margin: 0 auto 0.5rem;
+            padding: 0 0.25rem;
+        }
+
+        .tagline {
+            font-style: italic;
+            background: #fce4b4;
+            display: inline-block;
+            padding: 0.35rem 1.2rem;
+            border-radius: 2rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1e1e2f;
+            margin: 0.5rem 0;
+            word-break: break-word;
+        }
+
+        .symptoms {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem 1.25rem;
+            margin: 2.5rem 0;
+            box-shadow: 0 18px 35px rgba(0,0,0,0.05);
+        }
+
+        .checklist {
+            list-style: none;
+            font-size: 1.15rem;
+            font-weight: 500;
+        }
+
+        .checklist li {
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .checklist i {
+            color: #f6c243;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+
+        .about-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+            background: #faf3e8;
+            border-radius: 2rem;
+            padding: 2rem 1.25rem;
+            margin: 2.5rem 0;
+        }
+
+        .about-text {
+            flex: 3;
+            min-width: 230px;
+        }
+
+        .about-icon {
+            flex: 1;
+            text-align: center;
+            font-size: 3.5rem;
+            color: #f6c243;
+            display: none;
+        }
+
+        @media (min-width: 550px) {
+            .about-icon {
+                display: block;
+            }
+        }
+
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            justify-content: center;
+            margin: 2rem 0 1.5rem;
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.5rem 1rem;
+            flex: 1 1 160px;
+            min-width: 140px;
+            text-align: center;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.04);
+            transition: 0.2s;
+        }
+
+        .step-card:active {
+            transform: scale(0.98);
+        }
+
+        .step-number {
+            background: #f6c243;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.8rem;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #1e1e2f;
+        }
+
+        .testimonials {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin: 2rem 0;
+        }
+
+        @media (min-width: 650px) {
+            .testimonials {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            }
+        }
+
+        .testimonial {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.04);
+            font-style: italic;
+        }
+
+        .testimonial i.fa-quote-left {
+            color: #f6c243;
+            font-size: 1.6rem;
+            opacity: 0.6;
+            margin-bottom: 0.6rem;
+        }
+
+        .testimonial .name {
+            font-weight: 700;
+            font-style: normal;
+            margin-top: 1rem;
+            display: block;
+            color: #e5a823;
+        }
+
+        .remote-badge {
+            background: #2c3e50;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .faq details {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 10px 18px rgba(0,0,0,0.03);
+        }
+
+        .faq summary {
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .faq summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq summary::after {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: #f6c243;
+            font-size: 1rem;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+
+        details[open] summary::after {
+            content: '\f077';
+        }
+
+        .footer-cta {
+            background: #1e1e2f;
+            border-radius: 2rem;
+            color: white;
+            padding: 2.5rem 1.25rem;
+            text-align: center;
+            margin: 3rem 0 1.5rem;
+        }
+
+        .footer-cta h2 {
+            color: white;
+        }
+
+        .footer-cta h2::after {
+            background: #f6c243;
+        }
+
+        .phone-link {
+            background: #f6c243;
+            color: #1e1e2f;
+            font-weight: 800;
+            padding: 0.9rem 1.8rem;
+            border-radius: 3rem;
+            text-decoration: none;
+            font-size: 1.3rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 1.2rem 0;
+            transition: 0.2s;
+            word-break: break-word;
+        }
+
+        .phone-link:active {
+            background: #ffd966;
+            transform: scale(0.97);
+        }
+
+        .location {
+            margin-top: 1rem;
+            font-weight: 500;
+            color: #cccccc;
+            font-size: 0.95rem;
+        }
+
+        .location i {
+            color: #f6c243;
+            margin-right: 0.3rem;
+        }
+
+        footer {
+            text-align: center;
+            color: #888;
+            font-size: 0.85rem;
+            padding: 1rem 0.5rem;
+            word-break: break-word;
+        }
+
+        /* Μικροβελτιώσεις για πολύ μικρά κινητά */
+        @media (max-width: 400px) {
+            .container {
+                padding: 1rem 0.75rem;
+            }
+            .hero-image {
+                width: 140px;
+                height: 140px;
+            }
+            .btn, .phone-link {
+                padding: 0.75rem 1.25rem;
+                font-size: 1rem;
+                width: 100%;
+                max-width: 280px;
+            }
+            .checklist li {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- HERO -->
+        <section class="hero">
+            <img src="https://app.veloudos.eu/wp-content/uploads/2026/04/xematiasma-amesa.png" 
+                 alt="Ο Κώστας, το χαμόγελο και η θετική ενέργεια" 
+                 class="hero-image">
+            <h1>Μήπως σε Μάτιασαν και δεν το 'χεις Πάρει Χαμπάρι;</h1>
+            <p>Αν νιώθεις ζωντανός νεκρός χωρίς ξενύχτι, ήρθες στο σωστό μέρος.</p>
+            <span class="tagline"><i class="far fa-grin-wink"></i> Εδώ ξεματιάζουμε, δεν κάνουμε μαγικά</span>
+            <a href="#contact" class="btn"><i class="fas fa-bolt"></i> Θέλω να Συνέλθω Τώρα!</a>
+            <span style="font-size:0.9rem; margin-top:0.6rem; color:#555;"><i class="fas fa-map-pin"></i> Από κοντά ή από απόσταση — η βασκανία δεν έχει GPS</span>
+        </section>
+
+        <!-- ΣΥΜΠΤΩΜΑΤΑ -->
+        <section class="symptoms">
+            <h2>Έχεις τα Κλασικά Συμπτώματα;</h2>
+            <ul class="checklist">
+                <li><i class="fas fa-check-circle"></i> Χασμουριέται και το γουρούνι 12 το μεσημέρι.</li>
+                <li><i class="fas fa-check-circle"></i> Πίνεις τριπλό καφέ και ακόμα νυστάζεις.</li>
+                <li><i class="fas fa-check-circle"></i> Το κεφάλι σου ζυγίζει 40 κιλά.</li>
+                <li><i class="fas fa-check-circle"></i> Η διάθεσή σου είναι χάλια μαύρα χωρίς λόγο.</li>
+            </ul>
+            <p style="margin-top:1.5rem; font-weight:500;">Κανένα πρόβλημα. Απλά κάποιος σε "θαύμασε" παραπάνω. Συμβαίνει και στους καλύτερους.</p>
+        </section>
+
+        <!-- ΓΝΩΡΙΜΙΑ ΜΕ ΤΟΝ KOSTA -->
+        <div class="about-box">
+            <div class="about-text">
+                <h2 style="margin-top:0;">Γεια, Είμαι ο Kostas</h2>
+                <p style="font-size:1.1rem;">Ξεματιάζω κόσμο (ναι, είναι κανονική δουλειά). Όχι, δεν έχω μανδύα, ούτε χορεύω γύρω από φωτιές. Αυτό που κάνω είναι απλό: διαβάζω την προσευχή που ξέρω από γενιά σε γενιά, διώχνω τη βασκανία και σου επιστρέφω την ενέργεια που σου έκλεψε η ζήλια του γείτονα, της συννυφάδας ή του τυχαίου που είδε το καινούριο σου αμάξι.<br><strong>Είμαι ο τεχνικός υποστήριξης της άυλης σου κατάστασης.</strong></p>
+            </div>
+            <div class="about-icon">
+                <i class="fas fa-user-md"></i>
+            </div>
+        </div>
+
+        <!-- ΠΩΣ ΔΟΥΛΕΥΕΙ -->
+        <h2>Πώς το Κάνουμε το Θαύμα</h2>
+        <div class="steps">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Με Παίρνεις</h3>
+                <p>Ένα απλό τηλεφώνημα ή μήνυμα. Μου λες το όνομά σου και τι σε βασανίζει.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Χαλαρώνεις</h3>
+                <p>Κλείνεις τα μάτια, είτε στον καναπέ σου είτε απέναντί μου. Μη σκέφτεσαι λογαριασμούς.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Διαβάζω & Φεύγει</h3>
+                <p>Θα χασμουρηθείς τόσο που θα τρομάξεις. Είναι η βασκανία που την κάνει.</p>
+            </div>
+        </div>
+
+        <!-- ΕΞ ΑΠΟΣΤΑΣΕΩΣ -->
+        <div style="text-align: center; margin: 2.5rem 0;">
+            <span class="remote-badge"><i class="fas fa-wifi"></i> ΕΞ ΑΠΟΣΤΑΣΕΩΣ ΞΕΜΑΤΙΑΣΜΑ</span>
+            <p style="font-size:1.15rem; max-width:650px; margin:1rem auto;">Δεν χρειάζεται Zoom. Η ενέργεια δεν παίρνει λεωφορείο. Με παίρνεις, κλείνουμε ώρα, και κάνω τη δουλειά από το πόστο μου. Εσύ μένεις με τις πυτζάμες.</p>
+        </div>
+
+        <!-- ΜΑΡΤΥΡΙΕΣ -->
+        <h2>Λένε για Μένα (δεν τους πλήρωσα)</h2>
+        <div class="testimonials">
+            <div class="testimonial">
+                <i class="fas fa-quote-left"></i>
+                <p>Είχα να νιώσω τόσο ξεκούραστος από τότε που κοιμόμουν μεσημέρι στο σχολείο.</p>
+                <span class="name">— Γιώργος, 34</span>
+            </div>
+            <div class="testimonial">
+                <i class="fas fa-quote-left"></i>
+                <p>Με έπιασε τέτοιο χασμουρητό που φοβήθηκα μην καταπιώ το τηλέφωνο. Μετά από 5 λεπτά ένιωθα σαν να πέταξα βαλίτσα 30 κιλά.</p>
+                <span class="name">— Κατερίνα, 28</span>
+            </div>
+            <div class="testimonial">
+                <i class="fas fa-quote-left"></i>
+                <p>Ήμουν σαν ζόμπι. Με ξεμάτιασε από απόσταση ο Kostas και ήθελα να πάω γυμναστήριο (εγώ!). Ακόμα δεν το πιστεύω.</p>
+                <span class="name">— Ανδρέας, 41</span>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <h2>Ρώτα με Ό,τι Θες</h2>
+        <div class="faq">
+            <details>
+                <summary>Μπορώ να έρθω από κοντά;</summary>
+                <p style="margin-top:0.8rem;">Φυσικά. Αρκεί να φοράς τη φάτσα σου και να μην είσαι βρικόλακας (τους ξεματιάζουμε κι αυτούς, αλλά χρεώνουμε έξτρα — αστειεύομαι).</p>
+            </details>
+            <details>
+                <summary>Πονάει;</summary>
+                <p style="margin-top:0.8rem;">Λιγότερο κι από εμβόλιο. Το πολύ να νομίζεις ότι έπαθες διάστρεμμα σιαγόνας απ' το χασμουρητό.</p>
+            </details>
+            <details>
+                <summary>Σε πόση ώρα θα νιώσω καλά;</summary>
+                <p style="margin-top:0.8rem;">Οι περισσότεροι νιώθουν αμέσως ξαλάφρωμα. Αν όχι, μάλλον είσαι βράχος, αλλά τα συμπτώματα θα φύγουν.</p>
+            </details>
+            <details>
+                <summary>Πρέπει να πιστεύω;</summary>
+                <p style="margin-top:0.8rem;">Όχι απαραίτητα. Απλά να μην είσαι ξινός και να θες βοήθεια. Αν είσαι αρνητής των πάντων, μπήκες σε λάθος σάιτ.</p>
+            </details>
+        </div>
+
+        <!-- FOOTER / ΕΠΙΚΟΙΝΩΝΙΑ -->
+        <div class="footer-cta" id="contact">
+            <h2>Έτοιμος να Διώξεις τη Βασκανία με τις Κλωτσιές;</h2>
+            <p style="font-size:1.1rem; margin-bottom:1rem;">Κλείσε ένα ραντεβού. Δεν θα σου πιάσω την ψυχή, ούτε θα σου ζητήσω δανεικά.</p>
+            
+            <!-- Τηλέφωνο που καλεί άμεσα -->
+            <a href="tel:+306944646648" class="phone-link">
+                <i class="fas fa-phone-alt"></i> Πάρε με Τηλέφωνο Τώρα
+            </a>
+            <p style="margin-top:1rem; font-size:1rem;"><i class="fas fa-sms"></i> Ή στείλε "Ξεμάτιασε με, είμαι χάλια" στο ίδιο νούμερο</p>
+            
+            <div class="location">
+                <i class="fas fa-map-marker-alt"></i> Περιοχή: Μεταμόρφωση &bull; Μόνο με ραντεβού (έχω και γάτο να ταΐσω)
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 Kostas — Το ξεμάτιασμα δεν αντικαθιστά ιατρική συμβουλή. Αν δεν νιώθεις καλά, επισκέψου και γιατρό.</p>
+        </footer>
+    </div>
+</body>
+</html>
